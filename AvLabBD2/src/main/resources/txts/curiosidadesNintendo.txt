@@ -1,0 +1,30 @@
+#NINTENDO
+Ela originalmente produzia cartas de baralho chamadas hanafuda, nada a ver com videogames
+A Nintendo já testou coisas como: taxi, arroz instantâneo
+O primeiro grande sucesso global veio com Donkey Kong
+O Wii revolucionou a forma de jogar
+O lançamento do NES salvou a indústria de games
+
+
+
+    public void PreencherVideogames(String caminhoArquivo) throws IOException{
+        List<Desenvolvedora> desenvolvedoras = new ArrayList<>();
+        BufferedReader br = new BufferedReader(new FileReader(caminhoArquivo));
+
+        try{
+            String linha;
+            while((linha = br.readLine()) != null){
+                if (linha.isBlank()){
+                    continue;
+                }
+                String[] atributo =  linha.split(";");
+                Desenvolvedora desenvolvedora = new Desenvolvedora();
+                desenvolvedora.setNome(atributo[0]);
+                desenvolvedoras.add(desenvolvedora);
+            }
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+        desenvolvedoraRepository.saveAll(desenvolvedoras);
+        br.close();
+    }
